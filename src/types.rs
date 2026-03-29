@@ -46,6 +46,28 @@ pub struct User {
     pub is_bot: bool,
 }
 
+#[derive(Clone, Debug)]
+pub struct Reaction {
+    pub emoji: String,
+    pub count: u32,
+    pub reacted_by_me: bool,
+}
+
+#[derive(Clone, Debug)]
+pub enum AttachmentType {
+    Image,
+    Video,
+    File,
+}
+
+#[derive(Clone, Debug)]
+pub struct Attachment {
+    pub file_name: String,
+    pub file_type: AttachmentType,
+    pub url: String,
+    pub file_size: String,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Message {
     pub ts: String,
@@ -56,4 +78,8 @@ pub struct Message {
     pub thread_ts: Option<String>,
     pub reply_count: u32,
     pub timestamp_display: String,
+    #[serde(skip)]
+    pub reactions: Vec<Reaction>,
+    #[serde(skip)]
+    pub attachments: Vec<Attachment>,
 }

@@ -1,5 +1,6 @@
 use gpui::*;
 use gpui_component::input::Input;
+use gpui_component::{Icon, IconName, Sizable};
 
 use crate::app::Glack;
 
@@ -21,6 +22,9 @@ impl Glack {
         };
 
         div()
+            .flex()
+            .items_center()
+            .gap_1()
             .mx(px(20.))
             .mb_4()
             .p_1()
@@ -28,6 +32,21 @@ impl Glack {
             .border_1()
             .border_color(rgb(0x565856))
             .bg(rgb(0x222529))
+            // Attach button
+            .child(
+                div()
+                    .id("attach-btn")
+                    .cursor_pointer()
+                    .p_1()
+                    .rounded_sm()
+                    .hover(|s: StyleRefinement| s.bg(rgb(0x3a3d42)))
+                    .child(
+                        Icon::new(IconName::Plus)
+                            .with_size(gpui_component::Size::Small)
+                            .text_color(rgb(0x8b8589)),
+                    ),
+            )
+            // Input
             .child(Input::new(entity).appearance(false))
     }
 }

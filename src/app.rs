@@ -70,6 +70,29 @@ impl Glack {
         self.open_thread = None;
     }
 
+    pub(crate) fn toggle_reaction(&mut self, msg_idx: usize, emoji: &str) {
+        let msgs = match &mut self.selected {
+            SelectedConversation::Channel(i) => &mut self.messages[*i],
+            SelectedConversation::DirectMessage(i) => &mut self.dm_messages[*i],
+        };
+        if let Some(msg) = msgs.get_mut(msg_idx) {
+            if let Some(r) = msg.reactions.iter_mut().find(|r| r.emoji == emoji) {
+                r.reacted_by_me = !r.reacted_by_me;
+                if r.reacted_by_me {
+                    r.count += 1;
+                } else {
+                    r.count = r.count.saturating_sub(1);
+                }
+            } else {
+                msg.reactions.push(Reaction {
+                    emoji: emoji.to_string(),
+                    count: 1,
+                    reacted_by_me: true,
+                });
+            }
+        }
+    }
+
     pub(crate) fn update_chat_placeholder(
         &mut self,
         _window: &mut Window,
