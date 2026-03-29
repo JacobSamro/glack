@@ -1,7 +1,9 @@
 mod app;
 mod db;
+mod mock;
 mod slack;
 mod types;
+mod ui;
 
 use gpui::prelude::*;
 
@@ -16,7 +18,7 @@ fn main() {
 
         let bounds = gpui::Bounds::centered(
             None,
-            gpui::size(gpui::px(1200.), gpui::px(800.)),
+            gpui::size(gpui::px(1400.), gpui::px(900.)),
             cx,
         );
 
@@ -26,7 +28,7 @@ fn main() {
                 ..Default::default()
             },
             |window, cx| {
-                let view = cx.new(|_| app::Glack::new());
+                let view = cx.new(|cx| app::Glack::new(window, cx));
                 cx.new(|cx| gpui_component::Root::new(view, window, cx))
             },
         )

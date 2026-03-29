@@ -1,5 +1,26 @@
 use serde::{Deserialize, Serialize};
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SelectedConversation {
+    Channel(usize),
+    DirectMessage(usize),
+}
+
+#[derive(Clone, Debug)]
+pub struct DirectMessage {
+    pub channel_id: String,
+    pub user: User,
+    pub is_online: bool,
+    pub unread_count: u32,
+}
+
+#[derive(Clone, Debug)]
+pub struct OpenThread {
+    pub parent_message: Message,
+    pub replies: Vec<Message>,
+    pub channel_name: String,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Workspace {
     pub id: String,
