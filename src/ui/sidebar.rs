@@ -35,11 +35,7 @@ impl Glack {
                         d.hover(|s: StyleRefinement| s.bg(rgb(0x27292d)))
                     })
                     .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                        this.selected = SelectedConversation::Channel(i);
-                        this.open_thread = None;
-                        this.hovered_message = None;
-                        this.update_chat_placeholder(window, cx);
-                        cx.notify();
+                        this.select_conversation(SelectedConversation::Channel(i), window, cx);
                     }))
                     .child(
                         div()
@@ -76,11 +72,7 @@ impl Glack {
                         d.hover(|s: StyleRefinement| s.bg(rgb(0x27292d)))
                     })
                     .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                        this.selected = SelectedConversation::DirectMessage(i);
-                        this.open_thread = None;
-                        this.hovered_message = None;
-                        this.update_chat_placeholder(window, cx);
-                        cx.notify();
+                        this.select_conversation(SelectedConversation::DirectMessage(i), window, cx);
                     }))
                     // Avatar
                     .child(

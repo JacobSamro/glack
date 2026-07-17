@@ -252,13 +252,8 @@ impl Glack {
                                     .child(msg.timestamp_display.clone()),
                             ),
                     )
-                    // Message text
-                    .child(
-                        div()
-                            .text_sm()
-                            .text_color(rgb(0xd1d2d3))
-                            .child(msg.text.clone()),
-                    )
+                    // Message text (with mrkdwn rendering)
+                    .child(crate::mrkdwn::render_mrkdwn(&msg.text, &self.user_cache))
                     // Attachments
                     .children(attachment_els)
                     // Reactions
